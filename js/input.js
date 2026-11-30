@@ -32,6 +32,8 @@
 
             var editableLayer = L.mapbox.featureLayer(jsonData, settings).addTo(map);
 
+            add_satellite_switch( map );
+
             if( jsonData.features.length ) {
                 map.fitBounds(editableLayer.getBounds());
             }
@@ -110,6 +112,31 @@
             console.log('mapbox-geojson-err-1');
         }
 
+    }
+
+    /*
+    *  Karte/Satellit switch: swisstopo SWISSIMAGE aerial imagery (free, no API key).
+    *  The Mapbox map stays the default base layer.
+    */
+    function add_satellite_switch( map ) {
+        if( !map.tileLayer || !L.control || !L.control.layers ) {
+            return;
+        }
+
+        var satellite = L.tileLayer('https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/{z}/{x}/{y}.jpeg', {
+            attribution: '<a href="https://www.swisstopo.admin.ch/" target="_blank" rel="noopener">&copy; swisstopo</a>',
+            bounds: L.latLngBounds([45.3, 5.1], [48.3, 11.6]),
+            maxNativeZoom: 20,
+            maxZoom: 22
+        });
+
+        L.control.layers({
+            'Karte': map.tileLayer,
+            'Satellit': satellite
+        }, null, {
+            position: 'bottomleft',
+            collapsed: false
+        }).addTo(map);
     }
 
     function initialize_sidebar( $el, map, featureGroup ) {
