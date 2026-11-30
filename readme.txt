@@ -47,6 +47,9 @@ If you want the latest development version of this plugin it is available over a
 
 == Changelog ==
 
+= 0.0.4 =
+* Karte/Satellit layer switch with swisstopo SWISSIMAGE aerial imagery (no API key)
+
 = 0.0.3 =
 * Added sidebar for selecting and deleting features
 
